@@ -8,8 +8,8 @@ const ENTRY =
   "v2.1.0 — Fixed: opened the fridge 11 times hoping new food had shipped. No update available. [BUG-0117]";
 
 const chars = [...ENTRY].length;
-if (chars < 1 || chars > 160 || ENTRY.trim().length === 0) {
-  throw new Error(`entry length ${chars} out of range 1-160`);
+if (chars < 1 || chars > 160 || ENTRY.trim().length === 0 || ENTRY.includes("\n")) {
+  throw new Error(`entry length ${chars} out of range 1-160 or not one line`);
 }
 
 mkdirSync("/output", { recursive: true });
